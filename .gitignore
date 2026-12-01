@@ -1,0 +1,11 @@
+/target
+/public/js
+/public/css
+/public/webfonts
+/.shadow-cljs
+/.cpcache
+/.clj-kondo/.cache
+/.lsp/.cache
+/node_modules
+/pom.xml
+*.jar

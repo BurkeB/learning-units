@@ -1,0 +1,27 @@
+{
+  "name": "learning-units",
+  "version": "0.1.0",
+  "description": "Framework-agnostic learning unit model (.cljc) and UIx/bulma-uix player",
+  "license": "EPL-2.0",
+  "private": true,
+  "scripts": {
+    "copy-bulma-css": "mkdir -p public/css && cp node_modules/bulma/css/bulma.min.css public/css/bulma.min.css",
+    "copy-assets": "mkdir -p public/css public/webfonts && cp node_modules/bulma/css/bulma.min.css public/css/bulma.min.css && cp node_modules/@fortawesome/fontawesome-free/css/all.min.css public/css/fontawesome.min.css && cp -r node_modules/@fortawesome/fontawesome-free/webfonts/. public/webfonts/ && cp resources/learning_units/unit-player.css resources/learning_units/unit-editor.css public/css/",
+    "test:clj": "clojure -X:test",
+    "test:cljs": "npx shadow-cljs compile test && node -r ./test/jsdom-setup.js target/test.js",
+    "test": "npm run test:clj && npm run test:cljs",
+    "dev": "npm run copy-assets && npx shadow-cljs watch showcase",
+    "build:showcase": "npm run copy-assets && npx shadow-cljs release showcase"
+  },
+  "dependencies": {
+    "bulma": "^1.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^26.1.0",
+    "shadow-cljs": "^3.5.14"
+  }
+}

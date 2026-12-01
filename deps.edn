@@ -1,0 +1,21 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.4"}
+        org.clojure/clojurescript {:mvn/version "1.12.134"}
+        com.pitch/uix.core {:mvn/version "1.4.9"}
+        com.pitch/uix.dom {:mvn/version "1.4.9"}
+        de.bburke/clj-helper {:git/url "https://github.com/BurkeB/clj-helper.git"
+                              :git/sha "ca15da47fd8d32723ba61bcf7d9d6f2647a7e102"}
+        de.bburke/bulma-uix {:git/url "https://github.com/BurkeB/bulma-uix.git"
+                             :git/sha "135f743a490bf4e2c1aeb400c295a11ca5b28c72"}}
+ :aliases
+ {:dev {:extra-paths ["dev" "test"]
+        :extra-deps {thheller/shadow-cljs {:mvn/version "3.5.14"}}}
+  :test {:extra-paths ["test"]
+         :extra-deps {io.github.cognitect-labs/test-runner
+                      {:git/tag "v0.5.1" :git/sha "dfb30dd6605cb6c0efc275e1df1736f6e90d4d73"}
+                      thheller/shadow-cljs {:mvn/version "3.5.14"}}
+         :exec-fn cognitect.test-runner.api/test}
+  :build {:deps {io.github.clojure/tools.build
+                 {:git/tag "v0.10.14"
+                  :git/sha "1176afd38dc39cb1880bd990d85718d4a61e194d"}}
+          :ns-default build}}}

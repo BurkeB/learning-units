@@ -1,0 +1,14 @@
+{:deps {:aliases [:dev]}
+ :builds
+ {:showcase
+  {:target :browser
+   :output-dir "public/js"
+   :asset-path "/js"
+   :modules {:main {:init-fn learning-units.showcase/init}}
+   :devtools {:http-root "public"
+              :http-port 8081
+              :after-load learning-units.showcase/render}}
+  :test
+  {:target :node-test
+   :output-to "target/test.js"
+   :ns-regexp "-test$"}}}
